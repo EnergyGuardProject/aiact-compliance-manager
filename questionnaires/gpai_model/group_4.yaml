@@ -1,0 +1,139 @@
+id: GPAI_4
+'no': '4'
+title: Provider obligations overview
+question: |
+  Are you ready to assess GPAI provider obligations for this model?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": GPAI_4_1_
+  "NO": GPAI_4_1_
+  "UNKNOWN": GPAI_4_1_
+evidence:
+  required: false
+  types:
+    - gpai_role_attestation
+help: |
+  The following checks cover GPAI provider obligations under Article 53.
+
+id: GPAI_4_1_
+'no': 4.1.
+title: Code of practice followed
+question: |
+  Do you adhere to the GPAI code of practice?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": GPAI_4_2
+  "NO": GPAI_4_2
+  "UNKNOWN": GPAI_4_2
+evidence:
+  required: false
+  types:
+    - gpai_code_of_practice_commitment
+help: |
+  Demonstrating adherence to the GPAI code of practice supports compliance with Article 53(1) and 53(4).
+
+id: GPAI_4_2
+'no': 4.2
+title: Technical documentation maintained
+question: |
+  Do you maintain up-to-date technical documentation for the GPAI model?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": GPAI_4_3
+  "NO": GPAI_4_3
+  "UNKNOWN": GPAI_4_3
+evidence:
+  required: true
+  types:
+    - gpai_tech_documentation
+help: |
+  Documentation should describe architecture, training data summary, evaluation results, intended uses, and limitations for Article 53 obligations.
+
+id: GPAI_4_3
+'no': 4.3
+title: Downstream information provided
+question: |
+  Do you provide necessary information and documentation to downstream providers?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": GPAI_4_4
+  "NO": GPAI_4_4
+  "UNKNOWN": GPAI_4_4
+evidence:
+  required: true
+  types:
+    - gpai_downstream_info_pack
+help: |
+  Supply downstream providers with information on capabilities, limitations, and integration guidance to support safe use.
+
+id: GPAI_4_4
+'no': 4.4
+title: Copyright policy in place
+question: |
+  Do you have a policy to comply with copyright and related rights for training and outputs?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": GPAI_4_5
+  "NO": GPAI_4_5
+  "UNKNOWN": GPAI_4_5
+evidence:
+  required: true
+  types:
+    - gpai_copyright_policy
+help: |
+  Article 53 requires providers to implement policies ensuring copyright and related rights are respected across training data and outputs.
+
+id: GPAI_4_5
+'no': 4.5
+title: Training data summary published
+question: |
+  Do you publish a summary of the content used to train the GPAI model?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": GPAI_4_6
+  "NO": GPAI_4_6
+  "UNKNOWN": GPAI_4_6
+evidence:
+  required: true
+  types:
+    - gpai_training_summary
+help: |
+  A public training data summary is required to support transparency for GPAI providers.
+
+id: GPAI_4_6
+'no': 4.6
+title: Authorized representative appointed
+question: |
+  Have you appointed an authorized representative where required?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": GPAI_5
+  "NO": GPAI_5
+  "UNKNOWN": GPAI_5
+evidence:
+  required: false
+  types:
+    - gpai_authorized_rep_letter
+help: |
+  Appoint an authorized representative when mandated for models placed on the EU market.

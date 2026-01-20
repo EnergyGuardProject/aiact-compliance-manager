@@ -1,0 +1,116 @@
+evidence_types:
+  - type: system_description
+    title: System description
+    description: Architecture, components, data flows, and intended purpose of the AI system.
+    allowed_formats: [pdf, docx, md]
+    ai_act_references: ["Art. 3", "Art. 52"]
+  - type: risk_management_plan
+    title: Risk management plan
+    description: Process for identifying, evaluating, and mitigating AI risks across lifecycle.
+    allowed_formats: [pdf, docx]
+    ai_act_references: ["Art. 9", "Annex III"]
+  - type: legal_review
+    title: Legal review memo
+    description: Internal review confirming no prohibited practices and applicable derogations.
+    allowed_formats: [pdf, docx, md]
+    ai_act_references: ["Art. 5", "Art. 6"]
+  - type: data_management_plan
+    title: Data management plan
+    description: Provenance, quality controls, and bias mitigation steps for training/validation data.
+    allowed_formats: [pdf, docx, md]
+    ai_act_references: ["Art. 10"]
+  - type: testing_report
+    title: Testing and validation report
+    description: Results of pre-deployment testing, safety, performance, and cybersecurity checks.
+    allowed_formats: [pdf, docx, xlsx]
+    ai_act_references: ["Art. 15"]
+  - type: human_oversight_plan
+    title: Human oversight concept
+    description: Operator roles, intervention paths, and safeguards against automation bias.
+    allowed_formats: [pdf, docx]
+    ai_act_references: ["Art. 14"]
+  - type: incident_log
+    title: Incident and corrective actions log
+    description: Record of serious incidents, mitigations, and corrective actions.
+    allowed_formats: [pdf, docx, csv]
+    ai_act_references: ["Art. 15", "Art. 73"]
+  - type: monitoring_plan
+    title: Monitoring and logging plan
+    description: Logging strategy, monitoring thresholds, and alerting channels for the AI system.
+    allowed_formats: [pdf, docx, md]
+    ai_act_references: ["Art. 12", "Art. 15"]
+  - type: gpai_risk_statement
+    title: GPAI systemic risk statement
+    description: Internal assessment of potential systemic-risk triggers and compute thresholds.
+    allowed_formats: [pdf, docx, md]
+    ai_act_references: ["Art. 51", "Art. 55"]
+  - type: gpai_role_attestation
+    title: GPAI role attestation
+    description: Statement of GPAI provider or downstream modifier role and market placement status.
+    allowed_formats: [pdf, docx, md]
+    ai_act_references: ["Art. 53"]
+  - type: gpai_exception_statement
+    title: GPAI exception statement
+    description: Basis for any exception (open-source, research-only, pre-market R&D).
+    allowed_formats: [pdf, docx, md]
+    ai_act_references: ["Art. 53"]
+  - type: gpai_open_source_attestation
+    title: Open-source publication attestation
+    description: Proof that access, use, modification, distribution, and parameters are openly provided.
+    allowed_formats: [pdf, docx, md]
+    ai_act_references: ["Art. 53(2)"]
+  - type: gpai_research_statement
+    title: Research-only declaration
+    description: Confirmation that the model and outputs are limited to scientific research or pre-market R&D.
+    allowed_formats: [pdf, docx, md]
+    ai_act_references: ["Art. 2", "Art. 53"]
+  - type: gpai_code_of_practice_commitment
+    title: Code of practice commitment
+    description: Evidence of adherence to the GPAI code of practice or equivalent measures.
+    allowed_formats: [pdf, docx, md]
+    ai_act_references: ["Art. 53", "Art. 55"]
+  - type: gpai_tech_documentation
+    title: GPAI technical documentation
+    description: Documentation covering architecture, training overview, evaluations, intended use, and limitations.
+    allowed_formats: [pdf, docx]
+    ai_act_references: ["Art. 53"]
+  - type: gpai_downstream_info_pack
+    title: Downstream provider information pack
+    description: Information set for downstream providers on capabilities, limits, and safe integration.
+    allowed_formats: [pdf, docx, md]
+    ai_act_references: ["Art. 53"]
+  - type: gpai_copyright_policy
+    title: Copyright and related rights policy
+    description: Policy describing how copyright and related rights are respected for training data and outputs.
+    allowed_formats: [pdf, docx, md]
+    ai_act_references: ["Art. 53"]
+  - type: gpai_training_summary
+    title: Training data summary
+    description: Public summary of training content categories and sources.
+    allowed_formats: [pdf, docx, md]
+    ai_act_references: ["Art. 53"]
+  - type: gpai_authorized_rep_letter
+    title: Authorized representative letter
+    description: Appointment letter or mandate for the authorized representative.
+    allowed_formats: [pdf, docx]
+    ai_act_references: ["Art. 53"]
+  - type: gpai_notification_record
+    title: Commission notification record
+    description: Evidence of notification to the Commission for systemic-risk GPAI.
+    allowed_formats: [pdf, docx]
+    ai_act_references: ["Art. 55"]
+  - type: gpai_risk_mitigation_plan
+    title: Systemic-risk mitigation plan
+    description: Plan and evaluations addressing systemic risks for GPAI.
+    allowed_formats: [pdf, docx, md]
+    ai_act_references: ["Art. 55"]
+  - type: gpai_incident_reporting_plan
+    title: Incident reporting plan
+    description: Procedures for tracking and reporting serious incidents to the AI Office.
+    allowed_formats: [pdf, docx, md]
+    ai_act_references: ["Art. 55"]
+  - type: gpai_cybersecurity_plan
+    title: GPAI cybersecurity plan
+    description: Controls protecting the model, training pipeline, and serving infrastructure.
+    allowed_formats: [pdf, docx, md]
+    ai_act_references: ["Art. 55"]

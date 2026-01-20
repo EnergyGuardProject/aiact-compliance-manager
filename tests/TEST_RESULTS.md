@@ -1,0 +1,2 @@
+pytest -q
+4 passed, 4 warnings in 4.19s

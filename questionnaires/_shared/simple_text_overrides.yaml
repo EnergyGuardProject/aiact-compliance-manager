@@ -1,0 +1,19 @@
+overrides:
+  AS_SCOPE_1:
+    question_simple: "Is this solution an AI system under the AI Act?"
+  AS_RISK_ANNEX_III:
+    question_simple: "Does it match an Annex III high-risk use-case?"
+  AS_PROHIBITED_CHECK:
+    question_simple: "Are any prohibited AI practices involved?"
+  AS_DATA_QUALITY:
+    question_simple: "Is training/validation data governed with quality controls?"
+  AS_TESTING_SAFETY:
+    question_simple: "Have you tested the system for safety, performance, and security?"
+  AS_HUMAN_OVERSIGHT:
+    question_simple: "Is human oversight clearly defined with intervention paths?"
+  AS_LOGGING_MONITORING:
+    question_simple: "Are logging, monitoring, and incident processes in place?"
+  GPAI_1_3:
+    question_simple: "Could your GPAI model be considered to have systemic risk?"
+  GPAI_2:
+    question_simple: "What is your role for this GPAI model?"

@@ -1,0 +1,16 @@
+principles:
+  - scoring_indicates_readiness_not_compliance
+  - unknown_allowed_but_penalized
+  - missing_required_evidence_blocks_validated
+
+weights:
+  answered_required_question: 1.0
+  unknown_answer: 0.5
+  obligation_yes: 1.0
+  obligation_partial: 0.6
+  obligation_no: 0.0
+
+trust_level_thresholds:
+  EXPLORER: 0.0
+  PREPARED: 0.6
+  VALIDATED: 0.85

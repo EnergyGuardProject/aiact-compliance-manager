@@ -1,0 +1,45 @@
+id: AS_HUMAN_OVERSIGHT
+'no': '3.1'
+title: Human oversight defined
+question: |
+  Is there a defined human oversight concept with clear operator actions?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": NEXT
+  "NO": NEXT
+  "UNKNOWN": NEXT
+evidence:
+  required: true
+  types:
+    - human_oversight_plan
+help: |
+  Art. 14 expects designated roles, ability to intervene or override, guidance to prevent automation bias, and clear user information about AI involvement. Describe oversight roles, triggers, and intervention paths.
+ai_act_refs:
+  - Art. 14
+
+id: AS_LOGGING_MONITORING
+'no': '3.2'
+title: Logging and incident handling
+question: |
+  Are logging, monitoring, and incident handling processes in place for this AI system?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": END_COMPLETE
+  "NO": END_COMPLETE
+  "UNKNOWN": END_COMPLETE
+evidence:
+  required: true
+  types:
+    - incident_log
+    - monitoring_plan
+help: |
+  Art. 12 and Art. 15 expect traceability logs, performance monitoring, alerting thresholds, and incident response/reporting procedures. Summarize log retention, monitoring triggers, and escalation/notification steps.
+ai_act_refs:
+  - Art. 12
+  - Art. 73

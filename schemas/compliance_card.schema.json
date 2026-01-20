@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ComplianceCard",
+  "type": "object",
+  "required": [
+    "card_id",
+    "artifact_type",
+    "version",
+    "ai_act_scope",
+    "trust_level",
+    "readiness"
+  ],
+  "properties": {
+    "card_id": {
+      "type": "string"
+    },
+    "artifact_type": {
+      "type": "string",
+      "enum": [
+        "AI_SYSTEM",
+        "GPAI_MODEL"
+      ]
+    },
+    "version": {
+      "type": "string"
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ai_act_scope": {
+      "type": "string",
+      "enum": [
+        "IN_SCOPE",
+        "OUT_OF_SCOPE",
+        "EXCLUDED",
+        "UNKNOWN"
+      ]
+    },
+    "risk_category": {
+      "type": "string",
+      "enum": [
+        "PROHIBITED",
+        "HIGH_RISK",
+        "LIMITED",
+        "MINIMAL",
+        "UNKNOWN"
+      ]
+    },
+    "routing_trace": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "question_id",
+          "answer"
+        ],
+        "properties": {
+          "question_id": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "string",
+            "enum": [
+              "YES",
+              "NO",
+              "UNKNOWN"
+            ]
+          },
+          "at": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "obligations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "obligation_id",
+          "status"
+        ],
+        "properties": {
+          "obligation_id": {
+            "type": "string"
+          },
+          "article_ref": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "YES",
+              "NO",
+              "PARTIAL",
+              "UNKNOWN",
+              "NA"
+            ]
+          },
+          "evidence_required": {
+            "type": "boolean"
+          },
+          "evidence_items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "readiness": {
+      "type": "object",
+      "required": [
+        "score",
+        "confidence",
+        "blocking_gaps"
+      ],
+      "properties": {
+        "score": {
+          "type": "number"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH"
+          ]
+        },
+        "blocking_gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "trust_level": {
+      "type": "string",
+      "enum": [
+        "EXPLORER",
+        "PREPARED",
+        "VALIDATED"
+      ]
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+id: GPAI_1_3
+'no': '1.3'
+title: Systemic risk screen
+question: |
+  Could this GPAI model be considered a systemic-risk model?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": GPAI_1_3a
+  "NO": GPAI_1_3a
+  "UNKNOWN": GPAI_1_3a
+evidence:
+  required: false
+  types:
+    - gpai_risk_statement
+help: |
+  Systemic-risk GPAI models trigger additional obligations. Continue to check thresholds and Commission decisions; if unsure, proceed with UNKNOWN.
+
+id: GPAI_1_3a
+'no': 1.3 a
+title: High-impact compute
+question: |
+  Does training compute exceed the high-impact threshold (10^25 FLOPs)?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": GPAI_1_3b
+  "NO": GPAI_1_3b
+  "UNKNOWN": GPAI_1_3b
+evidence:
+  required: false
+  types:
+    - gpai_risk_statement
+help: |
+  Article 51(2) presumes systemic risk at or above 10^25 FLOPs; thresholds may change by delegated acts. Provide any internal classification if precise compute is unavailable.
+
+id: GPAI_1_3b
+'no': 1.3 b
+title: Commission systemic-risk decision
+question: |
+  Has the Commission classified this GPAI model as systemic risk?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": GPAI_1_3c
+  "NO": GPAI_1_3c
+  "UNKNOWN": GPAI_1_3c
+evidence:
+  required: false
+  types:
+    - gpai_risk_statement
+help: |
+  A decision may follow a qualified alert from the scientific panel or evidence of capabilities comparable to Annex XIII models.
+
+id: GPAI_1_3c
+'no': 1.3 c
+title: None of the systemic triggers
+question: |
+  If none of the systemic-risk triggers apply, do you confirm that?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": GPAI_2
+  "NO": GPAI_2
+  "UNKNOWN": GPAI_2
+evidence:
+  required: false
+  types:
+    - gpai_risk_statement
+help: |
+  Confirm whether the model is outside systemic-risk presumptions before proceeding to role identification.

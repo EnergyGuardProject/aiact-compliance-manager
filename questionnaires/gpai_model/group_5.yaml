@@ -1,0 +1,159 @@
+id: GPAI_5
+'no': '5'
+title: Systemic-risk obligations
+question: |
+  If this is a systemic-risk GPAI model, are you applying the additional obligations?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": GPAI_5_1
+  "NO": GPAI_5_1
+  "UNKNOWN": GPAI_5_1
+evidence:
+  required: false
+  types:
+    - gpai_risk_mitigation_plan
+help: |
+  Systemic-risk GPAI models must meet reinforced obligations under Article 55 and related provisions.
+
+id: GPAI_5_1
+'no': 5.1
+title: Commission notification filed
+question: |
+  Have you notified the Commission if high-impact capabilities are met?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": GPAI_5_2
+  "NO": GPAI_5_2
+  "UNKNOWN": GPAI_5_2
+evidence:
+  required: false
+  types:
+    - gpai_notification_record
+help: |
+  Notify the Commission when the model meets systemic-risk criteria, including compute thresholds or listed capabilities.
+
+id: GPAI_5_2
+'no': 5.2
+title: Code of practice for systemic risk
+question: |
+  Do you adhere to the GPAI code of practice for systemic-risk models?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": GPAI_5_3
+  "NO": GPAI_5_3
+  "UNKNOWN": GPAI_5_3
+evidence:
+  required: false
+  types:
+    - gpai_code_of_practice_commitment
+help: |
+  Systemic-risk models must follow the code of practice or alternative measures demonstrating equivalent compliance.
+
+id: GPAI_5_3
+'no': 5.3
+title: Alternatives to code of practice
+question: |
+  If not adhering to the code, do you meet obligations on transparency, documentation, and downstream info?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": GPAI_5_4
+  "NO": GPAI_5_4
+  "UNKNOWN": GPAI_5_4
+evidence:
+  required: false
+  types:
+    - gpai_downstream_info_pack
+help: |
+  If you do not follow the code, ensure equivalent measures cover transparency, technical documentation, and downstream information sharing.
+
+id: GPAI_5_4
+'no': 5.4
+title: Standardized evaluations performed
+question: |
+  Do you conduct standardized evaluations to mitigate systemic risks?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": GPAI_5_5
+  "NO": GPAI_5_5
+  "UNKNOWN": GPAI_5_5
+evidence:
+  required: true
+  types:
+    - gpai_risk_mitigation_plan
+help: |
+  Apply standardized protocols and tools to evaluate systemic risks and demonstrate mitigation measures.
+
+id: GPAI_5_5
+'no': 5.5
+title: Systemic risk mitigation
+question: |
+  Do you assess and mitigate potential systemic risks on an ongoing basis?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": GPAI_5_6
+  "NO": GPAI_5_6
+  "UNKNOWN": GPAI_5_6
+evidence:
+  required: true
+  types:
+    - gpai_risk_mitigation_plan
+help: |
+  Maintain a process to identify, assess, and mitigate systemic risks over the model lifecycle.
+
+id: GPAI_5_6
+'no': 5.6
+title: Incident reporting to AI Office
+question: |
+  Do you track and report serious incidents and corrective actions to the AI Office?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": GPAI_5_7
+  "NO": GPAI_5_7
+  "UNKNOWN": GPAI_5_7
+evidence:
+  required: true
+  types:
+    - gpai_incident_reporting_plan
+help: |
+  Keep records of serious incidents and report them to the AI Office with corrective actions.
+
+id: GPAI_5_7
+'no': 5.7
+title: Cybersecurity for model and infra
+question: |
+  Do you ensure adequate cybersecurity for the model and its infrastructure?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": END_COMPLETE
+  "NO": END_COMPLETE
+  "UNKNOWN": END_COMPLETE
+evidence:
+  required: true
+  types:
+    - gpai_cybersecurity_plan
+help: |
+  Implement controls to protect the model, training pipeline, and serving infrastructure against misuse or compromise.

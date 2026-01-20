@@ -1,0 +1,66 @@
+id: AS_SCOPE_1
+'no': '1.1'
+title: AI system scope check
+question: |
+  Is this solution an AI system that infers outputs from data?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": NEXT
+  "NO": END_OUT_OF_SCOPE
+  "UNKNOWN": NEXT
+evidence:
+  required: true
+  types:
+    - system_description
+help: |
+  AI systems are machine-based and generate predictions, content, recommendations, or decisions from data with some autonomy. Purely rule-based or simple data processing tools may fall outside scope; Article 3(1) provides the legal definition.
+ai_act_refs:
+  - Art. 3
+
+id: AS_RISK_ANNEX_III
+'no': '1.2'
+title: Annex III high-risk check
+question: |
+  Does the system match any Annex III high-risk use case?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": NEXT
+  "NO": NEXT
+  "UNKNOWN": NEXT
+evidence:
+  required: false
+  types:
+    - risk_management_plan
+help: |
+  Annex III lists high-risk areas such as critical infrastructure safety components, biometrics, education, employment, law enforcement, migration/asylum, justice, and essential services. If unsure, continue with UNKNOWN to complete the assessment.
+ai_act_refs:
+  - Art. 6
+  - Annex III
+
+id: AS_PROHIBITED_CHECK
+'no': '1.3'
+title: Prohibited practices check
+question: |
+  Does the system include any prohibited AI practices?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": END_EXCLUDED
+  "NO": NEXT
+  "UNKNOWN": NEXT
+evidence:
+  required: false
+  types:
+    - legal_review
+help: |
+  Prohibited practices include certain social scoring, exploitative manipulation, indiscriminate biometric scraping, and specified real-time remote biometric identification uses. If any apply, record the exclusion and stop the flow unless formally waived by law.
+ai_act_refs:
+  - Art. 5

@@ -1,0 +1,79 @@
+id: GPAI_3
+'no': '3'
+title: Exceptions overview
+question: |
+  Do any exceptions to GPAI provider obligations apply to this model?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": GPAI_3_1
+  "NO": GPAI_3_1
+  "UNKNOWN": GPAI_3_1
+evidence:
+  required: false
+  types:
+    - gpai_exception_statement
+help: |
+  Exceptions may apply for open-source releases or specific research/testing contexts. Confirm before proceeding.
+
+id: GPAI_3_1
+'no': '3.1'
+title: Open-source exception
+question: |
+  Is the model released under a genuinely open-source license with weights and parameters published?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": GPAI_3_2
+  "NO": GPAI_3_2
+  "UNKNOWN": GPAI_3_2
+evidence:
+  required: false
+  types:
+    - gpai_open_source_attestation
+help: |
+  Article 53(2) allows certain exceptions when access, use, modification, and distribution are all permitted and parameters are published with sufficient clarity.
+
+id: GPAI_3_2
+'no': '3.2'
+title: Scientific research use
+question: |
+  Is the model and its output used solely for scientific research purposes?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": GPAI_3_3
+  "NO": GPAI_3_3
+  "UNKNOWN": GPAI_3_3
+evidence:
+  required: false
+  types:
+    - gpai_research_statement
+help: |
+  Confirm if the model is confined to scientific research; placement on the market would end this exception.
+
+id: GPAI_3_3
+'no': '3.3'
+title: Pre-market R&D
+question: |
+  Is the model limited to research, testing, or development before market placement?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": GPAI_4
+  "NO": GPAI_4
+  "UNKNOWN": GPAI_4
+evidence:
+  required: false
+  types:
+    - gpai_research_statement
+help: |
+  Activities prior to market placement may differ in obligations; confirm status before applying provider duties.

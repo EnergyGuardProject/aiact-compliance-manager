@@ -1,0 +1,12 @@
+{
+  "id": "eu_ai_act_ai_system_flow",
+  "framework_id": "eu_ai_act",
+  "title": "AI system intake",
+  "start_node_id": "AS_SCOPE_1",
+  "nodes": [],
+  "end_states": {
+    "END_OUT_OF_SCOPE": {},
+    "END_EXCLUDED": {},
+    "END_COMPLETE": {}
+  }
+}

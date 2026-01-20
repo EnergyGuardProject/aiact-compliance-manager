@@ -1,0 +1,30 @@
+{
+  "AS_SCOPE_1": {
+    "no": "1.1",
+    "title": "AI system scope check"
+  },
+  "AS_RISK_ANNEX_III": {
+    "no": "1.2",
+    "title": "Annex III high-risk check"
+  },
+  "AS_PROHIBITED_CHECK": {
+    "no": "1.3",
+    "title": "Prohibited practices check"
+  },
+  "AS_DATA_QUALITY": {
+    "no": "2.1",
+    "title": "Data governance in place"
+  },
+  "AS_TESTING_SAFETY": {
+    "no": "2.2",
+    "title": "Testing and validation done"
+  },
+  "AS_HUMAN_OVERSIGHT": {
+    "no": "3.1",
+    "title": "Human oversight defined"
+  },
+  "AS_LOGGING_MONITORING": {
+    "no": "3.2",
+    "title": "Logging and incident handling"
+  }
+}

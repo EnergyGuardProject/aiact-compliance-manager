@@ -1,0 +1,9 @@
+# Routing rules are derived from questionnaires/*.yaml
+# This file can hold global aliases and end states.
+
+end_states:
+  END_OUT_OF_SCOPE: {}
+  END_EXCLUDED: {}
+  END_COMPLETE: {}
+
+aliases: {}

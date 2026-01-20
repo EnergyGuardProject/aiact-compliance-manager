@@ -1,0 +1,55 @@
+obligations:
+  - id: OBL_SCOPE_AI_SYSTEM
+    title: AI system in scope
+    question_ids: [AS_SCOPE_1]
+    trigger_answers: [YES]
+    ai_act_references: ["Art. 3", "Art. 52"]
+    required_evidence: [system_description]
+  - id: OBL_HIGH_RISK_CLASSIFICATION
+    title: Annex III high-risk classification
+    question_ids: [AS_RISK_ANNEX_III]
+    trigger_answers: [YES]
+    ai_act_references: ["Art. 6", "Annex III"]
+    required_evidence: [risk_management_plan]
+  - id: OBL_PROHIBITED_PRACTICE
+    title: Prohibited practice guardrail
+    question_ids: [AS_PROHIBITED_CHECK]
+    trigger_answers: [YES]
+    ai_act_references: ["Art. 5"]
+    required_evidence: [legal_review]
+  - id: OBL_DATA_GOVERNANCE
+    title: Data governance and quality
+    question_ids: [AS_DATA_QUALITY]
+    trigger_answers: [YES]
+    ai_act_references: ["Art. 10"]
+    required_evidence: [data_management_plan]
+  - id: OBL_TESTING_SAFETY
+    title: Testing, cybersecurity, and performance
+    question_ids: [AS_TESTING_SAFETY]
+    trigger_answers: [YES]
+    ai_act_references: ["Art. 15"]
+    required_evidence: [testing_report]
+  - id: OBL_HUMAN_OVERSIGHT
+    title: Human oversight
+    question_ids: [AS_HUMAN_OVERSIGHT]
+    trigger_answers: [YES]
+    ai_act_references: ["Art. 14"]
+    required_evidence: [human_oversight_plan]
+  - id: OBL_LOGGING_MONITORING
+    title: Logging and incident handling
+    question_ids: [AS_LOGGING_MONITORING]
+    trigger_answers: [YES]
+    ai_act_references: ["Art. 12", "Art. 73"]
+    required_evidence: [monitoring_plan, incident_log]
+  - id: OBL_GPAI_SYSTEMIC_RISK
+    title: Systemic risk GPAI classification
+    question_ids: [GPAI_1_3a, GPAI_1_3b]
+    trigger_answers: [YES]
+    ai_act_references: ["Art. 51"]
+    required_evidence: []
+  - id: OBL_GPAI_PROVIDER_ROLE
+    title: GPAI provider obligations baseline
+    question_ids: [GPAI_2, GPAI_2_1i]
+    trigger_answers: [YES]
+    ai_act_references: ["Art. 53-55"]
+    required_evidence: []

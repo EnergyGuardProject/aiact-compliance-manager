@@ -1,0 +1,39 @@
+version: "3.9"
+services:
+  db:
+    image: postgres:15
+    container_name: ai-act-db
+    environment:
+      POSTGRES_USER: ai_act
+      POSTGRES_PASSWORD: ai_act
+      POSTGRES_DB: ai_act
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ai-act-backend
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg2://ai_act:ai_act@db:5432/ai_act
+      STORAGE_ROOT: /data/storage
+    volumes:
+      - ./questionnaires:/app/questionnaires:ro
+      - ./rules:/app/rules:ro
+      - ./schemas:/app/schemas:ro
+      - ./storage:/data/storage
+    depends_on:
+      - db
+    ports:
+      - "8000:8000"
+    command: >
+      sh -c "alembic upgrade head &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+volumes:
+  db-data:

@@ -1,0 +1,79 @@
+id: GPAI_2
+'no': '2'
+title: Identify your GPAI role
+question: |
+  Are you determining your role for this GPAI model?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": GPAI_2_1i
+  "NO": GPAI_2_1i
+  "UNKNOWN": GPAI_2_1i
+evidence:
+  required: false
+  types:
+    - gpai_role_attestation
+help: |
+  This section clarifies whether you act as a GPAI provider or downstream modifier. Roles drive applicable obligations.
+
+id: GPAI_2_1i
+'no': 2.1 i
+title: Provider placing the model
+question: |
+  Are you the provider placing this GPAI model on the EU market under your name or trademark?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": GPAI_3
+  "NO": GPAI_2_1_ii
+  "UNKNOWN": GPAI_2_1_ii
+evidence:
+  required: false
+  types:
+    - gpai_role_attestation
+help: |
+  Providers develop or have models developed and first place them on the market or put them into service in the Union.
+
+id: GPAI_2_1_ii
+'no': 2.1.ii
+title: Downstream modifier as provider
+question: |
+  Are you modifying a GPAI model and placing it on the market as a provider?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": GPAI_3
+  "NO": GPAI_2_1_iii
+  "UNKNOWN": GPAI_3
+evidence:
+  required: false
+  types:
+    - gpai_role_attestation
+help: |
+  Downstream modifiers who place the modified model on the market under their name are treated as providers.
+
+id: GPAI_2_1_iii
+'no': 2.1.iii
+title: No provider role
+question: |
+  If neither applies, do you confirm you are not acting as a GPAI provider?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": GPAI_3
+  "NO": GPAI_3
+  "UNKNOWN": GPAI_3
+evidence:
+  required: false
+  types:
+    - gpai_role_attestation
+help: |
+  Confirm if no provider-related role applies before proceeding to exceptions and obligations.

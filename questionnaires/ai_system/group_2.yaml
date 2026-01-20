@@ -1,0 +1,43 @@
+id: AS_DATA_QUALITY
+'no': '2.1'
+title: Data governance in place
+question: |
+  Do you manage training, validation, and test data with documented provenance and quality controls?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": NEXT
+  "NO": NEXT
+  "UNKNOWN": NEXT
+evidence:
+  required: true
+  types:
+    - data_management_plan
+help: |
+  Art. 10 expects documented sources, relevance to intended use, bias/imbalance checks, error controls, and appropriate dataset splits. Provide your data management plan and known limitations or mitigations.
+ai_act_refs:
+  - Art. 10
+
+id: AS_TESTING_SAFETY
+'no': '2.2'
+title: Testing and validation done
+question: |
+  Has the system been tested for safety, cybersecurity, and performance against defined acceptance criteria?
+answers:
+  - "YES"
+  - "NO"
+  - "UNKNOWN"
+routing:
+  "YES": NEXT
+  "NO": NEXT
+  "UNKNOWN": NEXT
+evidence:
+  required: true
+  types:
+    - testing_report
+help: |
+  Art. 15 expects pre-deployment testing against defined acceptance criteria, including cybersecurity and performance. Provide summaries of test coverage, results, and any open risks; UNKNOWN is acceptable but lowers readiness.
+ai_act_refs:
+  - Art. 15

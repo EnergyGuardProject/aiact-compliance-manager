@@ -1,0 +1,7 @@
+overrides:
+  AS_SCOPE_1:
+    help_expandable: "Use this to separate classic software from AI systems performing inference; if unsure, continue with UNKNOWN."
+  AS_PROHIBITED_CHECK:
+    help_expandable: "If any prohibited practice applies, record it and stop the flow. Include a legal memo if mitigation applies."
+  AS_LOGGING_MONITORING:
+    help_expandable: "Detail how logs are captured, who reviews alerts, and the incident escalation path."
