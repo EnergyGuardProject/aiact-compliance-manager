@@ -36,7 +36,7 @@ evidence:
   types:
     - gpai_open_source_attestation
 help: |
-  Article 53(2) allows certain exceptions when access, use, modification, and distribution are all permitted and parameters are published with sufficient clarity.
+  Open-access conditions may allow exceptions when use, modification, and distribution are permitted and parameters are published clearly. Refs: [Art. 53(2)].
 
 id: GPAI_3_2
 'no': '3.2'

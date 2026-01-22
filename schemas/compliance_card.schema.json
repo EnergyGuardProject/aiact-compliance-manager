@@ -49,6 +49,29 @@
         "UNKNOWN"
       ]
     },
+    "end_reason": {
+      "type": "string",
+      "enum": [
+        "OUT_OF_SCOPE_CONFIRMED",
+        "PROHIBITED_PRACTICE_DETECTED",
+        "EXCLUDED_OTHER",
+        "PENDING_REVIEW_SCOPE",
+        "PENDING_REVIEW_RISK",
+        "PENDING_REVIEW_EXCLUSION",
+        "PENDING_REVIEW_GPAI_RISK",
+        "PENDING_REVIEW_GPAI_ROLE",
+        "COMPLETE"
+      ]
+    },
+    "end_reason_details": {
+      "type": "object",
+      "required": ["terminal_question_id", "terminal_answer"],
+      "properties": {
+        "terminal_question_id": { "type": "string" },
+        "terminal_answer": { "type": "string", "enum": ["YES", "NO", "UNKNOWN"] }
+      },
+      "additionalProperties": true
+    },
     "routing_trace": {
       "type": "array",
       "items": {

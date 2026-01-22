@@ -16,7 +16,7 @@ evidence:
   types:
     - system_description
 help: |
-  AI systems are machine-based and generate predictions, content, recommendations, or decisions from data with some autonomy. Purely rule-based or simple data processing tools may fall outside scope; Article 3(1) provides the legal definition.
+  AI systems are machine-based and generate predictions, content, recommendations, or decisions from data with some autonomy. Purely rule-based or simple data processing tools may fall outside scope. Refs: [Art. 3(1)].
 ai_act_refs:
   - Art. 3
 

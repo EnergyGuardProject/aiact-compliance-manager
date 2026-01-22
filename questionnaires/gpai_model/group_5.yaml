@@ -16,7 +16,7 @@ evidence:
   types:
     - gpai_risk_mitigation_plan
 help: |
-  Systemic-risk GPAI models must meet reinforced obligations under Article 55 and related provisions.
+  Systemic-risk GPAI models must meet reinforced obligations. Refs: [Art. 55 and related provisions].
 
 id: GPAI_5_1
 'no': 5.1

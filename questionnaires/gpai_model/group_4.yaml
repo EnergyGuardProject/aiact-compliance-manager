@@ -16,7 +16,7 @@ evidence:
   types:
     - gpai_role_attestation
 help: |
-  The following checks cover GPAI provider obligations under Article 53.
+  The following checks cover GPAI provider obligations. Refs: [Art. 53].
 
 id: GPAI_4_1_
 'no': 4.1.
@@ -36,7 +36,7 @@ evidence:
   types:
     - gpai_code_of_practice_commitment
 help: |
-  Demonstrating adherence to the GPAI code of practice supports compliance with Article 53(1) and 53(4).
+  Demonstrating adherence to the GPAI code of practice supports compliance. Refs: [Art. 53(1), Art. 53(4)].
 
 id: GPAI_4_2
 'no': 4.2
@@ -56,7 +56,7 @@ evidence:
   types:
     - gpai_tech_documentation
 help: |
-  Documentation should describe architecture, training data summary, evaluation results, intended uses, and limitations for Article 53 obligations.
+  Documentation should describe architecture, training data summary, evaluation results, intended uses, and limitations. Refs: [Art. 53].
 
 id: GPAI_4_3
 'no': 4.3
@@ -96,7 +96,7 @@ evidence:
   types:
     - gpai_copyright_policy
 help: |
-  Article 53 requires providers to implement policies ensuring copyright and related rights are respected across training data and outputs.
+  Providers must implement policies ensuring copyright and related rights are respected across training data and outputs. Refs: [Art. 53].
 
 id: GPAI_4_5
 'no': 4.5

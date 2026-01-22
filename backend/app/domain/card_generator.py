@@ -1,17 +1,20 @@
-"""Compliance card generator with JSON Schema validation."""
+"""Compliance card generator with end-reason resolution."""
 
 from __future__ import annotations
 
 import uuid
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict, List, Optional
 
 import yaml
 from jsonschema import Draft202012Validator
 
 from app.db.models import Assessment, EvidenceItem
 from app.domain.obligation_engine import ObligationResult
+from app.domain.questionnaire_loader import Question
+from app.domain.routing_engine import RoutingEngine
+from app.domain.end_reason import derive_end_reason, EndReasonError
 from app.domain.scoring_engine import ScoreBreakdown
 
 
@@ -29,8 +32,13 @@ class CardGenerator:
         obligations: List[ObligationResult],
         answers: Dict[str, str],
         evidence: List[EvidenceItem],
+        questions: List[Question],
     ) -> Dict:
         trace = assessment.routing_trace or [{"question_id": qid, "answer": ans} for qid, ans in answers.items()]
+        end_state = self._derive_end_state(questions, answers)
+        if not end_state:
+            raise EndReasonError("Assessment not terminal; end_state missing")
+        end_reason, end_reason_details = self._safe_end_reason(end_state, trace, questions, answers)
         card = {
             "card_id": f"CARD-{uuid.uuid4()}",
             "artifact_type": "AI_SYSTEM" if assessment.questionnaire_type == "ai_system" else "GPAI_MODEL",
@@ -39,6 +47,8 @@ class CardGenerator:
             "ai_act_scope": self._determine_scope(obligations),
             "risk_category": "UNKNOWN",
             "routing_trace": trace,
+            "end_reason": end_reason,
+            "end_reason_details": end_reason_details,
             "obligations": [
                 {
                     "obligation_id": obl.id,
@@ -73,7 +83,6 @@ class CardGenerator:
                 }
             ],
         }
-        # Validate and raise if invalid
         self.validator.validate(card)
         return card
 
@@ -87,6 +96,27 @@ class CardGenerator:
             return "IN_SCOPE"
         return "UNKNOWN"
 
+    def _derive_end_state(self, questions: List[Question], answers: Dict[str, str]) -> Optional[str]:
+        engine = RoutingEngine(questions)
+        res = engine.next_question({k: v if isinstance(v, str) else str(v) for k, v in answers.items()})
+        if res.end_state:
+            return res.end_state
+        if not res.next_question:
+            return "END_COMPLETE"
+        return None
+
+    def _safe_end_reason(
+        self, end_state: str, trace: List[dict], questions: List[Question], answers: Dict[str, str]
+    ) -> (str, Dict[str, Optional[str]]):
+        reconstructed = self._build_trace_from_answers(questions, answers)
+        if not trace or (reconstructed and reconstructed[-1].get("question_id") != trace[-1].get("question_id")):
+            trace = reconstructed
+        return derive_end_reason(end_state, trace)
+
+    def _build_trace_from_answers(self, questions: List[Question], answers: Dict[str, str]) -> List[dict]:
+        ordered = sorted(questions, key=lambda q: q.order)
+        return [{"question_id": q.id, "answer": answers[q.id]} for q in ordered if q.id in answers]
+
     def _find_repo_root(self) -> Path:
         current = Path(__file__).resolve()
         fallback = Path.cwd()
@@ -97,3 +127,5 @@ class CardGenerator:
                     return parent
                 fallback = parent
         return fallback
+
+

@@ -18,6 +18,7 @@ from app.db.models import (
 )
 from app.db.session import get_session
 from app.domain.card_generator import CardGenerator
+from app.domain.end_reason import EndReasonError
 from app.domain.obligation_engine import ObligationEngine
 from app.domain.questionnaire_loader import EvidenceRequirement, Question, QuestionnaireLoader
 from app.domain.routing_engine import RoutingEngine
@@ -296,7 +297,10 @@ def generate_card(
     )
 
     card_gen = CardGenerator()
-    card = card_gen.generate(assessment, score, obligations, answers, evidence_rows)
+    try:
+        card = card_gen.generate(assessment, score, obligations, answers, evidence_rows, questions)
+    except EndReasonError as exc:
+        raise HTTPException(status_code=409, detail=f"Cannot generate card: {exc}")
     yaml_text = card_gen.to_yaml(card)
 
     artifact_json = models.GeneratedArtifact(
@@ -339,3 +343,5 @@ def _evidence_status_with_required(
         if req not in uploaded_by_type:
             status_map[req] = EvidenceStatus.MISSING
     return status_map
+
+

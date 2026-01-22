@@ -30,7 +30,6 @@ def test_routing_and_unknown_handling(client):
     q2 = client.get(f"/api/v1/assessments/{assess_id}/next").json()
     assert q2["id"] == "AS_RISK_ANNEX_III"
 
-    # Unknown should score lower than yes
     score_unknown = client.get(f"/api/v1/assessments/{assess_id}/score").json()["score"]
 
     assess_yes = create_assessment(client, project_id)
@@ -86,8 +85,17 @@ def test_scoring_explainability_and_card_validity(client):
     project_id = create_project(client)
     assess_id = create_assessment(client, project_id)
 
-    q1 = client.get(f"/api/v1/assessments/{assess_id}/next").json()
-    client.post(f"/api/v1/assessments/{assess_id}/answer", json={"question_id": q1["id"], "answer": "YES"})
+    end_state = None
+    while True:
+        nxt = client.get(f"/api/v1/assessments/{assess_id}/next").json()
+        if "end_state" in nxt:
+            end_state = nxt["end_state"]
+            break
+        client.post(
+            f"/api/v1/assessments/{assess_id}/answer",
+            json={"question_id": nxt["id"], "answer": "NO"},
+        )
+    assert end_state is not None
 
     score = client.get(f"/api/v1/assessments/{assess_id}/score").json()
     assert score["obligations"], "obligations should be present for explainability"
@@ -98,6 +106,4 @@ def test_scoring_explainability_and_card_validity(client):
     card = card_resp.json()["card"]
     assert "card_id" in card and "artifact_type" in card
 
-    # validate card via generator schema validator
     CardGenerator().validator.validate(card)
-
